@@ -1,7 +1,5 @@
 Parse and format [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) coverage reports,
 in [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
-
-> WARNING: this package is **abandoned** and no longer maintained.
 	
 ## Quick start
 Install the latest version of **LCOV Reports for JS** with [npm](https://www.npmjs.com) package manager:
