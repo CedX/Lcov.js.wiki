@@ -1,23 +1,20 @@
-Each class provided by this library has a dedicated `toString()` instance method returning the corresponding data formatted as [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) string.
+Each class provided by this library has a dedicated `toString()` method returning the corresponding data formatted as [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) string.
 All you have to do is to create the adequate structure using these different classes, and to export the final result:
 
 ```js
-import {FunctionCoverage, LineCoverage, LineData, Record, Report} from "@cedx/lcov";
+import console from "node:console";
+import {FunctionCoverage, LineCoverage, LineData, Report, SourceFile} from "@cedx/lcov";
 
-function main() {
-  const lineCoverage = new LineCoverage(2, 2, [
-    new LineData(6, 2, "PF4Rz2r7RTliO9u6bZ7h6g"),
-    new LineData(7, 2, "yGMB6FhEEAd8OyASe3Ni1w")
-  ]);
+const sourceFile = new SourceFile("/home/cedx/lcov.js/fixture.js", {
+  functions: new FunctionCoverage({found: 1, hit: 1}),
+  lines: new LineCoverage({found: 2, hit: 2, data: [
+    new LineData({lineNumber: 6, executionCount: 2, checksum: "PF4Rz2r7RTliO9u6bZ7h6g"}),
+    new LineData({lineNumber: 7, executionCount: 2, checksum: "yGMB6FhEEAd8OyASe3Ni1w"})
+  ]})
+});
 
-  const record = new Record("/home/cedx/lcov.js/fixture.js", {
-    functions: new FunctionCoverage(1, 1),
-    lines: lineCoverage
-  });
-
-  const report = new Report("Example", [record]);
-  console.log(report.toString());
-}
+const report = new Report("Example", [sourceFile]);
+console.log(report.toString());
 ```
 
 The `Report.toString()` method will return a [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) report formatted like this:
@@ -33,3 +30,5 @@ LF:2
 LH:2
 end_of_record
 ```
+
+> See the [API reference](https://cedx.github.io/lcov.js) of this library for detailed information on the available classes.
