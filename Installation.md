@@ -17,7 +17,7 @@ npm --version
 ### 1. Install it
 From a command prompt, run:
 
-``` shell
+```shell
 npm install @cedx/lcov
 ```
 
