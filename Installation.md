@@ -12,8 +12,6 @@ npm --version
 # 8.8.0
 ```
 
-> If you plan to play with the package sources, you will also need the latest version of [PowerShell](https://docs.microsoft.com/en-us/powershell).
-
 ## Installing with npm package manager
 
 ### 1. Install it
