@@ -1,33 +1,31 @@
-The `Report.fromCoverage()` static method parses a [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) coverage report provided as string, and creates a `Report` instance giving detailed information about this coverage report:
+The `Report.fromString()` static method parses a [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) coverage report provided as string, and creates a `Report` instance giving detailed information about this coverage report:
 
 ```js
+import console from "node:console";
+import {readFile} from "node:fs/promises";
 import {Report} from "@cedx/lcov";
-import {readFile} from "fs/promises";
 
-async function main() {
-  try {
-    const coverage = await readFile("lcov.info", "utf8");
-    const report = Report.fromCoverage(coverage);  
-    console.log(`The coverage report contains ${report.records.length} records:`);
-    console.log(report.toJSON());
-  }
+try {
+  const report = Report.fromString(await readFile("/path/to/lcov.info", "utf8"));
+  console.log(`The coverage report contains ${report.sourceFiles.length} source files:`);
+  console.log(JSON.stringify(report));
+}
 
-  catch (error) {
-    console.log(`An error occurred: ${error.message}`);
-  }
+catch (error) {
+  console.log(error instanceof SyntaxError ? error.message : error);
 }
 ```
 
-> A `LcovError` is thrown if any error occurred while parsing the coverage report.
+> A `SyntaxError` is thrown if any error occurred while parsing the coverage report.
 
-The `Report.toJSON()` instance method will return a [JSON](https://www.json.org) map like this:
+Converting the `Report` instance to [JSON](https://www.json.org) format will return a map like this:
 
 ```json
 {
   "testName": "Example",
-  "records": [
+  "sourceFiles": [
     {
-      "sourceFile": "/home/cedx/lcov.js/fixture.js",
+      "path": "/home/cedx/lcov.js/fixture.js",
       "branches": {
         "found": 0,
         "hit": 0,
