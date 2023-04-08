@@ -17,6 +17,6 @@ This library provides a set of classes representing a [LCOV](http://ltp.sourcefo
 - [Format coverage data to the LCOV format](LCOV-formatting)
 
 ## See also
-- [API reference](https://cedx.github.io/lcov.js)
+- [API reference](https://docs.belin.io/lcov.js)
 - [npm package](https://www.npmjs.com/package/@cedx/lcov)
 - [Code coverage](https://app.codecov.io/gh/cedx/lcov.js)
