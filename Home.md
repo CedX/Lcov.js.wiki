@@ -8,7 +8,7 @@ Install the latest version of **LCOV Reports for JS** with [npm](https://www.npm
 npm install @cedx/lcov
 ```
 
-For detailed instructions, see the [installation guide](installation.md).
+For detailed instructions, see the [installation guide](Installation).
 
 ## Usage
 This library provides a set of classes representing a [LCOV](https://github.com/linux-test-project/lcov) coverage report and its data. 
