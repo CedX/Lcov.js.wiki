@@ -1,4 +1,4 @@
-Each class provided by this library has a dedicated `toString()` method returning the corresponding data formatted as [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) string.
+Each class provided by this library has a dedicated `toString()` method returning the corresponding data formatted as [LCOV](https://github.com/linux-test-project/lcov) string.
 All you have to do is to create the adequate structure using these different classes, and to export the final result:
 
 ```js
@@ -17,9 +17,9 @@ const report = new Report("Example", [sourceFile]);
 console.log(report.toString());
 ```
 
-The `Report.toString()` method will return a [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) report formatted like this:
+The `Report.toString()` method will return a [LCOV](https://github.com/linux-test-project/lcov) report formatted like this:
 
-```
+```lcov
 TN:Example
 SF:/home/cedx/lcov.js/fixture.js
 FNF:1
@@ -31,4 +31,6 @@ LH:2
 end_of_record
 ```
 
-> See the [API reference](https://docs.belin.io/lcov.js) of this library for detailed information on the available classes.
+> [!TIP]
+> See the [source code](https://github.com/cedx/lcov.js/tree/main/src) of this library
+> for detailed information on the available classes.

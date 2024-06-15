@@ -1,4 +1,5 @@
-The `Report.parse()` static method parses a [LCOV](http://ltp.sourceforge.net/coverage/lcov.php) coverage report provided as string, and creates a `Report` instance giving detailed information about this coverage report:
+The `Report.parse()` static method parses a [LCOV](https://github.com/linux-test-project/lcov) coverage report provided as string,
+and creates a `Report` instance giving detailed information about this coverage report:
 
 ```js
 import console from "node:console";
@@ -10,12 +11,12 @@ try {
   console.log(`The coverage report contains ${report.sourceFiles.length} source files:`);
   console.log(JSON.stringify(report));
 }
-
 catch (error) {
   console.log(error instanceof SyntaxError ? error.message : error);
 }
 ```
 
+> [!NOTE]
 > A `SyntaxError` is thrown if any error occurred while parsing the coverage report.
 
 Converting the `Report` instance to [JSON](https://www.json.org) format will return a map like this:
