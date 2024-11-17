@@ -32,5 +32,5 @@ end_of_record
 ```
 
 > [!TIP]
-> See the [source code](https://github.com/cedx/lcov.js/tree/main/lib) of this library
+> See the [source code](https://github.com/cedx/lcov.js/tree/main/src) of this library
 > for detailed information on the available classes.
