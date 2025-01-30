@@ -16,3 +16,6 @@ The `Report` class, the main one, provides the parsing and formatting features.
 
 - [Parse coverage data from a LCOV file](LCOV-parsing)
 - [Format coverage data to the LCOV format](LCOV-formatting)
+
+## See also
+- [API reference](https://cedx.github.io/lcov.js)
